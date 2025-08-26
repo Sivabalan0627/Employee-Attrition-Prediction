@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Data Form</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <style>
+    /* Background Gradient + Bubble Animation */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      overflow: auto;
+      padding: 20px 0;
+    }
+
+    /* Floating Bubbles */
+    .bubbles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .bubbles span {
+      position: absolute;
+      bottom: -100px;
+      width: 30px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: rise 10s infinite ease-in;
+    }
+    .bubbles span:nth-child(1) { left: 10%; animation-duration: 6s; width: 20px; height: 20px; }
+    .bubbles span:nth-child(2) { left: 30%; animation-duration: 8s; }
+    .bubbles span:nth-child(3) { left: 50%; animation-duration: 10s; width: 40px; height: 40px; }
+    .bubbles span:nth-child(4) { left: 70%; animation-duration: 12s; }
+    .bubbles span:nth-child(5) { left: 90%; animation-duration: 7s; width: 25px; height: 25px; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Card Styling */
+    .card {
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeUp 1s ease;
+      background: #fff;
+      padding: 25px;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Title */
+    h3 {
+      font-weight: 700;
+      text-align: center;
+      color: #2575fc;
+      margin-bottom: 20px;
+    }
+
+    /* Inputs */
+    .form-control, .form-select {
+      border-radius: 10px;
+      transition: 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 10px rgba(37,117,252,0.4);
+    }
+
+    /* Button */
+    .btn-primary {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(37,117,252,0.4);
+    }
+    
+    /* Social Media Buttons */
+    .btn-linkedin {
+      background: #0077b5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      transition: 0.3s ease;
+    }
+    .btn-linkedin:hover {
+      background: #005885;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,119,181,0.3);
+    }
+    
+    .btn-email {
+      background: #ea4335;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      transition: 0.3s ease;
+    }
+    .btn-email:hover {
+      background: #d33426;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(234,67,53,0.3);
+    }
+    
+    .btn-instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      transition: 0.3s ease;
+    }
+    .btn-instagram:hover {
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(220,39,67,0.3);
+    }
+    
+    /* About Section */
+    .about-section {
+      border-left: 4px solid #2575fc;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    }
+    
+    /* Header Styling */
+    .display-4 {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Validation styles */
+    .form-control:invalid, .form-select:invalid {
+      border-color: #dc3545;
+    }
+    
+    .form-control:valid, .form-select:valid {
+      border-color: #198754;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Bubbles -->
+<div class="bubbles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-body">
+          <!-- Header Section -->
+          <div class="text-center mb-4">
+            <h1 class="display-4 fw-bold text-primary mb-3">Employee Attrition Prediction</h1>
+            <p class="lead text-muted">AI-powered analysis to predict employee retention using advanced machine learning</p>
+          </div>
+          
+          <!-- About Section -->
+          <div class="about-section mb-4 p-3 bg-light rounded">
+            <h4 class="text-primary mb-3">About This Project</h4>
+            <p class="mb-3">This project utilizes a <strong>Decision Tree Algorithm</strong> to analyze employee data and predict whether an employee is likely to stay with the company or leave. The model has been trained on comprehensive employee datasets including factors like job satisfaction, performance ratings, work experience, and personal demographics.</p>
+            
+            <!-- Social Media Buttons -->
+            <div class="social-buttons text-center">
+              <a href="https://www.linkedin.com/in/sivabalan-g-9bb3b7298/" class="btn btn-linkedin me-2" target="_blank">
+                <i class="fab fa-linkedin"></i> LinkedIn
+              </a>
+              <a href="sivabalan0627@gmail.com" class="btn btn-email me-2">
+                <i class="fas fa-envelope"></i> Email
+              </a>
+              <a href="https://www.instagram.com/_im_sivxx?igsh=N2w0b2xwNWIzNXdy" class="btn btn-instagram" target="_blank">
+                <i class="fab fa-instagram"></i> Instagram
+              </a>
+            </div>
+          </div>
+          
+          <h3>Employee Data Form</h3>
+          <form id="employeeForm" action="{% url 'employee_data' %}" method="POST">
+            {% csrf_token %}
+
+            <!-- Age -->
+            <div class="mb-3">
+              <label for="age" class="form-label">Age:</label>
+              <input type="number" id="age" name="age" class="form-control" min="18" max="65" required>
+              <div class="invalid-feedback">Please enter a valid age (18-65).</div>
+            </div>
+
+            <!-- Business Travel -->
+            <div class="mb-3">
+              <label for="business-travel" class="form-label">Business Travel:</label>
+              <select id="business-travel" name="business_travel" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="2">Travel Rarely</option>
+                <option value="1">Travel Frequently</option>
+                <option value="0">Non-Travel</option>
+              </select>
+              <div class="invalid-feedback">Please select a business travel option.</div>
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+              <label for="department" class="form-label">Department:</label>
+              <select id="department" name="department" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="2">Sales</option>
+                <option value="1">Research & Development</option>
+                <option value="0">Human Resources</option>
+              </select>
+              <div class="invalid-feedback">Please select a department.</div>
+            </div>
+
+            <!-- Distance From Home -->
+            <div class="mb-3">
+              <label for="distance-from-home" class="form-label">Distance From Home (miles):</label>
+              <input type="number" id="distance-from-home" name="distance_from_home" class="form-control" min="1" max="100" required>
+              <div class="invalid-feedback">Please enter a valid distance (1-100 miles).</div>
+            </div>
+
+            <!-- Education Field -->
+            <div class="mb-3">
+              <label for="education-field" class="form-label">Education Field:</label>
+              <select id="education-field" name="education_field" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="1">Life Sciences</option>
+                <option value="3">Medical</option>
+                <option value="2">Marketing</option>
+                <option value="5">Technical Degree</option>
+                <option value="0">Human Resources</option>
+                <option value="4">Other</option>
+              </select>
+              <div class="invalid-feedback">Please select an education field.</div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+              <label for="gender" class="form-label">Gender:</label>
+              <select id="gender" name="gender" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select>
+              <div class="invalid-feedback">Please select a gender.</div>
+            </div>
+
+            <!-- Job Role -->
+            <div class="mb-3">
+              <label for="job-role" class="form-label">Job Role:</label>
+              <select id="job-role" name="job_role" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="0">Healthcare Representative</option>
+                <option value="1">Human Resources</option>
+                <option value="2">Laboratory Technician</option>
+                <option value="3">Manager</option>
+                <option value="4">Manufacturing Director</option>
+                <option value="5">Research Director</option>
+                <option value="6">Research Scientist</option>
+                <option value="7">Sales Executive</option>
+                <option value="8">Sales Representative</option>
+              </select>
+              <div class="invalid-feedback">Please select a job role.</div>
+            </div>
+
+            <!-- Job Satisfaction -->
+            <div class="mb-3">
+              <label for="job-satisfaction" class="form-label">Job Satisfaction (1-5):</label>
+              <input type="number" id="job-satisfaction" name="job_satisfaction" class="form-control" min="1" max="5" required>
+              <div class="invalid-feedback">Please select a job satisfaction rating between 1-5.</div>
+            </div>
+
+            <!-- Marital Status -->
+            <div class="mb-3">
+              <label for="marital-status" class="form-label">Marital Status:</label>
+              <select id="marital-status" name="marital_status" class="form-select" required>
+                <option value="" selected disabled>Select</option>
+                <option value="2">Single</option>
+                <option value="1">Married</option>
+                <option value="0">Divorced</option>
+              </select>
+              <div class="invalid-feedback">Please select a marital status.</div>
+            </div>
+
+            <!-- Monthly Income -->
+            <div class="mb-3">
+              <label for="monthly-income" class="form-label">Monthly Income ($):</label>
+              <input type="number" id="monthly-income" name="monthly_income" class="form-control" min="1000" max="20000" step="100" required>
+              <div class="invalid-feedback">Please enter a valid monthly income ($1000-$20000).</div>
+            </div>
+
+            <!-- Companies Worked -->
+            <div class="mb-3">
+              <label for="num-companies-worked" class="form-label">Number of Companies Worked:</label>
+              <input type="number" id="num-companies-worked" name="num_companies_worked" class="form-control" min="0" max="20" required>
+              <div class="invalid-feedback">Please enter a valid number (0-20).</div>
+            </div>
+
+            <!-- Performance Rating -->
+            <div class="mb-3">
+              <label for="performance-rating" class="form-label">Performance Rating (1-5):</label>
+              <input type="number" id="performance-rating" name="performance_rating" class="form-control" min="1" max="5" required>
+              <div class="invalid-feedback">Please select a performance rating between 1-5.</div>
+            </div>
+
+            <!-- Total Working Years -->
+            <div class="mb-3">
+              <label for="total-working-years" class="form-label">Total Working Years:</label>
+              <input type="number" id="total-working-years" name="total_working_years" class="form-control" min="0" max="40" required>
+              <div class="invalid-feedback">Please enter a valid number of working years (0-40).</div>
+            </div>
+
+            <!-- Promotion -->
+            <div class="mb-3">
+              <label for="years-since-last-promotion" class="form-label">Years Since Last Promotion:</label>
+              <input type="number" id="years-since-last-promotion" name="years_since_last_promotion" class="form-control" min="0" max="15" required>
+              <div class="invalid-feedback">Please enter a valid number of years (0-15).</div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Submit 🚀</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom Validation Script -->
+<script>
+  // Form validation
+  (function () {
+    'use strict'
+    
+    // Fetch the form we want to apply custom validation styles to
+    var form = document.getElementById('employeeForm')
+    
+    // Add validation on form submit
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      
+      form.classList.add('was-validated')
+    }, false)
+  })()
+</script>
+</body>
+</html>
